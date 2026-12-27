@@ -1,76 +1,80 @@
-# Fraud Detection Using Machine Learning
+# Financial Fraud Detection Using Machine Learning
 
-## 1. Project Overview
+## Project Overview
 
-This project focuses on detecting fraudulent financial transactions using Machine Learning techniques.
+This project explores the application of Machine Learning techniques to identify potentially fraudulent financial transactions.
 
-The main objective is to analyze financial transaction data, identify patterns associated with fraudulent activities, and build a classification model to predict whether a transaction is fraudulent or normal.
+The main objective is to analyze transaction patterns, perform data preprocessing, investigate potential data leakage, and develop a classification model capable of distinguishing fraudulent transactions from normal transactions.
 
-## 2. Dataset Information
+This project was developed as a practical Data Science and Machine Learning learning project.
 
-- Dataset: AMLNet – Synthetic Financial Transactions Dataset
-- Total Records: 1,090,172
-- Total Features: 17
-- Target Variable: `isFraud`
-- Fraud Records: 1,745
-- Normal Records: 1,088,427
+## Dataset Information
 
-**Note:** This project uses synthetic financial transaction data. Results should not be assumed to represent real-world fraud detection performance.
+| Description | Details |
+|---|---|
+| Dataset | AMLNet – Synthetic Financial Transactions |
+| Total Records | 1,090,172 |
+| Total Features | 17 |
+| Target Variable | `isFraud` |
+| Fraud Records | 1,745 |
+| Normal Records | 1,088,427 |
 
-## 3. Technologies Used
+**Dataset Disclaimer:** This project uses synthetic financial transaction data. The results should not be interpreted as evidence of real-world fraud detection performance.
+
+## Technologies & Libraries
 
 - Python
 - Pandas
 - NumPy
 - Matplotlib
 - Scikit-learn
-- VS Code
+- Visual Studio Code
+- Git & GitHub
 
-## 4. Project Workflow
+## Project Workflow
 
 1. Data Loading
-2. Data Exploration
+2. Exploratory Data Analysis (EDA)
 3. Data Cleaning
 4. Missing Value Analysis
 5. Feature Selection
-6. Categorical Data Encoding
-7. Train-Test Split
+6. Categorical Feature Encoding
+7. Train-Test Splitting
 8. Model Training
 9. Model Evaluation
 10. Feature Importance Analysis
 11. Data Leakage Investigation
 
-## 5. Data Preprocessing
+## Data Preprocessing
 
-The following preprocessing techniques were applied:
+The following preprocessing operations were performed:
 
 - Checked missing values and duplicate records.
-- Selected relevant features.
-- Removed potential target leakage columns.
-- Applied One-Hot Encoding to categorical features.
-- Split the dataset into training and testing sets.
+- Selected relevant input features.
+- Investigated and excluded potential target leakage columns.
+- Applied One-Hot Encoding to categorical variables.
+- Used stratified sampling to preserve class distribution.
 
-Train-Test Split:
+**Dataset Split:**
 
-- Training Data: 80%
-- Testing Data: 20%
-- Stratified Sampling was used to preserve class distribution.
+- Training: 80%
+- Testing: 20%
 
-## 6. Machine Learning Model
+## Machine Learning Model
 
-Algorithm: Random Forest Classifier
+**Algorithm:** Random Forest Classifier
 
-Parameters:
+**Configuration:**
 
-- n_estimators = 100
-- class_weight = balanced
-- random_state = 42
+- `n_estimators = 100`
+- `class_weight = balanced`
+- `random_state = 42`
 
-## 7. Model Performance
+## Model Performance
 
-The model achieved the following results:
+The Random Forest model achieved the following results on the test dataset:
 
-| Metric | Score |
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 99.978% |
 | Precision | 95.20% |
@@ -84,54 +88,62 @@ The model achieved the following results:
 | Actual Normal | 217,670 | 16 |
 | Actual Fraud | 32 | 317 |
 
-The model correctly identified 317 fraudulent transactions out of 349 fraud transactions in the test dataset.
+The model correctly classified 317 out of 349 fraudulent transactions in the test dataset.
 
-## 8. Feature Importance
+## Feature Importance
 
-The most important features identified by the Random Forest model were:
+The five most important features identified by the Random Forest model were:
 
-1. amount
-2. category_Other
-3. type_TRANSFER
-4. type_DEBIT
-5. category_Housing
+1. `amount`
+2. `category_Other`
+3. `type_TRANSFER`
+4. `type_DEBIT`
+5. `category_Housing`
 
-Feature importance indicates how much the trained model relies on each feature. It does not establish causation.
+Feature importance represents the model's reliance on individual features. It does not establish a causal relationship with fraudulent activity.
 
-## 9. Data Leakage Investigation
+## Data Leakage Investigation
 
-An additional investigation was conducted to examine relationships between transaction features and fraud labels.
+An additional investigation was performed to examine relationships between transaction features and fraud labels.
 
-Some transaction types and categories showed unusually strong associations with fraud labels.
+Some transaction categories and types showed unusually strong associations with fraud labels.
 
-A second model was trained using numerical features only.
+To investigate this further, a second model was trained using numerical features only.
 
 ### Numerical Features Only Model
 
-| Metric | Score |
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 99.88% |
 | Precision | 76.05% |
 | Recall | 36.39% |
 | F1 Score | 49.22% |
 
-The comparison showed that categorical features contributed significantly to the model's predictive performance.
+The comparison indicated that categorical features contributed significantly to predictive performance.
 
-These patterns may reflect the synthetic dataset's generation rules. This investigation does not conclusively prove or rule out target leakage.
+However, these patterns may reflect the synthetic dataset's generation rules. This investigation does not conclusively prove or rule out target leakage.
 
-## 10. Conclusion
+## Key Learning Outcomes
 
-This project demonstrates the application of Machine Learning techniques to financial fraud detection.
+Through this project, the following concepts were explored:
 
-A Random Forest Classifier was developed and evaluated using a large synthetic financial transaction dataset.
+- Working with a large financial transaction dataset.
+- Data cleaning and preprocessing.
+- Exploratory Data Analysis.
+- Handling imbalanced classification data.
+- Categorical feature encoding.
+- Random Forest classification.
+- Model evaluation using precision, recall, and F1-score.
+- Investigating potential data leakage.
 
-The model achieved a high F1-score of approximately 92.96% on a stratified random test split.
+## Project Limitations
 
-The project also demonstrated the importance of data preprocessing, feature selection, class imbalance analysis, model evaluation, and investigating potential data leakage.
+- The dataset contains synthetic transactions rather than verified real-world financial records.
+- A random train-test split may not represent future transaction patterns.
+- Strong feature associations may be specific to the dataset generation process.
+- Independent validation is required before considering real-world applications.
 
-Further validation using independent real-world datasets and time-based testing would be necessary before applying this model in a real financial environment.
-
-## 11. Project Structure
+## Project Structure
 
 ```text
 Data science practicle/
@@ -145,9 +157,77 @@ Data science practicle/
 ├── model.py
 ├── leakage_check.py
 ├── README.md
+├── .gitignore
 └── venv/
 ```
 
-## 12. Author
+## Installation & Usage
 
-Machine Learning Project – Financial Fraud Detection
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ravindu-karunathilaka/financial-transaction-analysis-and-fraud-detection.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd financial-transaction-analysis-and-fraud-detection
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python3 -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+```bash
+source venv/bin/activate
+```
+
+### 5. Install Required Libraries
+
+```bash
+python -m pip install pandas numpy matplotlib scikit-learn
+```
+
+### 6. Add the Dataset
+
+Place the dataset inside:
+
+```text
+Data/raw/AMLNet_August 2025.csv
+```
+
+The dataset is not included in this repository.
+
+### 7. Run the Python Scripts
+
+```bash
+python data_cleaning.py
+python preprocessing.py
+python model.py
+python leakage_check.py
+```
+
+Run the scripts according to their required dependencies and execution order.
+
+## Dataset License
+
+The dataset is licensed under CC BY-NC 4.0.
+
+Source: AMLNet – Synthetic Financial Transactions Dataset.
+
+This dataset is used for educational and non-commercial purposes.
+Please refer to the original dataset source for attribution and license conditions.
+## Author
+
+**Ravindu Karunathilaka**
+
+Data Science Student | Machine Learning Enthusiast
+
+---
+
+*This project was developed for educational and learning purposes.*
