@@ -1,13 +1,61 @@
+
+import os
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
+
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    classification_report,
+    confusion_matrix,
+    ConfusionMatrixDisplay
+)
+
+# Create Charts Folder
+os.makedirs("charts", exist_ok=True)
 
 # Load Dataset
 file_path = "Data/raw/AMLNet_August 2025.csv"
 df = pd.read_csv(file_path)
 
-# Select Features
+# ---------------------------------
+# 1. DATA DISTRIBUTION
+# ---------------------------------
+
+print("--- DATA DISTRIBUTION ---")
+
+fraud_counts = df["isFraud"].value_counts().reindex(
+    [0, 1], fill_value=0
+)
+
+print("Normal Transactions:", fraud_counts[0])
+print("Fraud Transactions:", fraud_counts[1])
+
+plt.figure(figsize=(8, 5))
+
+plt.bar(
+    ["Normal", "Fraud"],
+    fraud_counts.values
+)
+
+plt.title("Fraud vs Normal Transactions")
+plt.xlabel("Transaction Class")
+plt.ylabel("Number of Transactions")
+
+plt.tight_layout()
+plt.savefig("charts/transaction_distribution.png", dpi=300)
+plt.close()
+
+
+# ---------------------------------
+# 2. SELECT FEATURES
+# ---------------------------------
+
 selected_features = [
     "step",
     "type",
@@ -31,7 +79,11 @@ X = pd.get_dummies(
     dtype=int
 )
 
-# Train Test Split
+
+# ---------------------------------
+# 3. TRAIN TEST SPLIT
+# ---------------------------------
+
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -40,7 +92,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-print("--- MODEL TRAINING ---")
+print("\n--- MODEL TRAINING ---")
 
 # Create Random Forest Model
 model = RandomForestClassifier(
@@ -55,34 +107,28 @@ model.fit(X_train, y_train)
 
 print("\nModel Training Completed Successfully!")
 
-print("\nTraining Records:", len(X_train))
+print("Training Records:", len(X_train))
 print("Testing Records:", len(X_test))
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    classification_report,
-    confusion_matrix
-)
 
-# Model Evaluation
+
+# ---------------------------------
+# 4. MODEL EVALUATION
+# ---------------------------------
 
 print("\n--- MODEL EVALUATION ---")
 
-# Make Predictions
 y_pred = model.predict(X_test)
 
-# Calculate Metrics
-print("\nAccuracy:", accuracy_score(y_test, y_pred))
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred, zero_division=0)
+recall = recall_score(y_test, y_pred, zero_division=0)
+f1 = f1_score(y_test, y_pred, zero_division=0)
 
-print("Precision:", precision_score(y_test, y_pred, zero_division=0))
+print("Accuracy:", accuracy)
+print("Precision:", precision)
+print("Recall:", recall)
+print("F1 Score:", f1)
 
-print("Recall:", recall_score(y_test, y_pred, zero_division=0))
-
-print("F1 Score:", f1_score(y_test, y_pred, zero_division=0))
-
-# Classification Report
 print("\n--- CLASSIFICATION REPORT ---")
 
 print(classification_report(
@@ -92,11 +138,33 @@ print(classification_report(
     zero_division=0
 ))
 
-# Confusion Matrix
+
+# ---------------------------------
+# 5. CONFUSION MATRIX
+# ---------------------------------
+
 print("\n--- CONFUSION MATRIX ---")
 
-print(confusion_matrix(y_test, y_pred))
-# Feature Importance Analysis
+cm = confusion_matrix(y_test, y_pred)
+
+print(cm)
+
+display = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Normal", "Fraud"]
+)
+
+display.plot(values_format="d")
+
+plt.title("Random Forest - Confusion Matrix")
+plt.tight_layout()
+plt.savefig("charts/confusion_matrix.png", dpi=300)
+plt.close()
+
+
+# ---------------------------------
+# 6. FEATURE IMPORTANCE
+# ---------------------------------
 
 print("\n--- FEATURE IMPORTANCE ---")
 
@@ -111,3 +179,36 @@ feature_importance = feature_importance.sort_values(
 )
 
 print(feature_importance.head(15).to_string(index=False))
+
+top_features = feature_importance.head(15).sort_values(
+    by="Importance",
+    ascending=True
+)
+
+plt.figure(figsize=(10, 7))
+
+plt.barh(
+    top_features["Feature"],
+    top_features["Importance"]
+)
+
+plt.title("Top 15 Feature Importance")
+plt.xlabel("Importance")
+plt.ylabel("Features")
+
+plt.tight_layout()
+plt.savefig("charts/feature_importance.png", dpi=300)
+plt.close()
+
+
+# ---------------------------------
+# 7. FINAL RESULT
+# ---------------------------------
+
+print("\n--- VISUALIZATION COMPLETED ---")
+
+print("Charts saved successfully!")
+
+print("1. charts/transaction_distribution.png")
+print("2. charts/confusion_matrix.png")
+print("3. charts/feature_importance.png")
