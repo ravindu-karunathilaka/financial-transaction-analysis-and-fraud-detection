@@ -81,6 +81,20 @@ The Random Forest model achieved the following results on the test dataset:
 | Recall | 90.83% |
 | F1 Score | 92.96% |
 
+## Visualizations
+
+### 1. Transaction Distribution
+
+![Transaction Distribution](charts/transaction_distribution.png)
+
+### 2. Confusion Matrix
+
+![Confusion Matrix](charts/confusion_matrix.png)
+
+### 3. Feature Importance
+
+![Feature Importance](charts/feature_importance.png)
+
 ### Confusion Matrix
 
 | | Predicted Normal | Predicted Fraud |
