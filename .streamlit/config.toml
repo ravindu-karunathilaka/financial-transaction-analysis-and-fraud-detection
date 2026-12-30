@@ -1,0 +1,41 @@
+
+# ==========================================
+# FINANCE GUARD - STREAMLIT CONFIGURATION
+# ==========================================
+
+[theme]
+
+base = "dark"
+
+primaryColor = "#FF922E"
+
+backgroundColor = "#080B12"
+
+secondaryBackgroundColor = "#121B29"
+
+textColor = "#F4F7FC"
+
+font = "sans serif"
+
+
+[server]
+
+headless = true
+
+maxUploadSize = 200
+
+enableCORS = true
+
+enableXsrfProtection = true
+
+
+[browser]
+
+gatherUsageStats = false
+
+
+[client]
+
+toolbarMode = "minimal"
+
+showErrorDetails = true

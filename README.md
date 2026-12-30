@@ -53,7 +53,7 @@ The following preprocessing operations were performed:
 - Selected relevant input features.
 - Investigated and excluded potential target leakage columns.
 - Applied One-Hot Encoding to categorical variables.
-- Used stratified sampling to preserve class distribution.
+- Split by transaction time.
 
 **Dataset Split:**
 
@@ -72,14 +72,26 @@ The following preprocessing operations were performed:
 
 ## Model Performance
 
-The Random Forest model achieved the following results on the test dataset:
+Trained on the older 80% of transactions, tested on the newest 20% (threshold 0.5).
 
-| Evaluation Metric | Score |
+| Metric | Score |
 |---|---:|
-| Accuracy | 99.978% |
-| Precision | 95.20% |
-| Recall | 90.83% |
-| F1 Score | 92.96% |
+| Precision | 87.9% |
+| Recall | 89.4% |
+| F1 Score | 88.7% |
+| PR-AUC | 0.926 |
+
+`Cryptocurrency` and `Property Investment` records are all fraud in this synthetic dataset, so results would not carry over to real data.
+
+## Run the App
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Without the full dataset the app uses `Data/sample/sample.csv` (50,000 rows from AMLNet, CC BY-NC 4.0; `metadata` text is parsed for time and dropped).
+To retrain, put the full CSV in `Data/raw/` and run `python model.py`.
 
 ## Visualizations
 
@@ -94,27 +106,6 @@ The Random Forest model achieved the following results on the test dataset:
 ### 3. Feature Importance
 
 ![Feature Importance](charts/feature_importance.png)
-
-### Confusion Matrix
-
-| | Predicted Normal | Predicted Fraud |
-|---|---:|---:|
-| Actual Normal | 217,670 | 16 |
-| Actual Fraud | 32 | 317 |
-
-The model correctly classified 317 out of 349 fraudulent transactions in the test dataset.
-
-## Feature Importance
-
-The five most important features identified by the Random Forest model were:
-
-1. `amount`
-2. `category_Other`
-3. `type_TRANSFER`
-4. `type_DEBIT`
-5. `category_Housing`
-
-Feature importance represents the model's reliance on individual features. It does not establish a causal relationship with fraudulent activity.
 
 ## Data Leakage Investigation
 
@@ -156,77 +147,6 @@ Through this project, the following concepts were explored:
 - A random train-test split may not represent future transaction patterns.
 - Strong feature associations may be specific to the dataset generation process.
 - Independent validation is required before considering real-world applications.
-
-## Project Structure
-
-```text
-Data science practicle/
-│
-├── Data/
-│   └── raw/
-│       └── AMLNet_August 2025.csv
-│
-├── data_cleaning.py
-├── preprocessing.py
-├── model.py
-├── leakage_check.py
-├── README.md
-├── .gitignore
-└── venv/
-```
-
-## Installation & Usage
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/ravindu-karunathilaka/financial-transaction-analysis-and-fraud-detection.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
-cd financial-transaction-analysis-and-fraud-detection
-```
-
-### 3. Create a Virtual Environment
-
-```bash
-python3 -m venv venv
-```
-
-### 4. Activate the Virtual Environment
-
-```bash
-source venv/bin/activate
-```
-
-### 5. Install Required Libraries
-
-```bash
-python -m pip install pandas numpy matplotlib scikit-learn
-```
-
-### 6. Add the Dataset
-
-Place the dataset inside:
-
-```text
-Data/raw/AMLNet_August 2025.csv
-```
-
-The dataset is not included in this repository.
-
-### 7. Run the Python Scripts
-
-```bash
-python data_cleaning.py
-python preprocessing.py
-python model.py
-python leakage_check.py
-```
-
-Run the scripts according to their required dependencies and execution order.
 
 ## Dataset License
 

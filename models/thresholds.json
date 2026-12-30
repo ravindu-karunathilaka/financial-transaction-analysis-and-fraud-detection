@@ -1,0 +1,135 @@
+[
+  {
+    "threshold": 0.05,
+    "precision": 0.30952380952380953,
+    "recall": 0.9470198675496688,
+    "false_alarms": 638,
+    "missed_fraud": 16
+  },
+  {
+    "threshold": 0.1,
+    "precision": 0.45691056910569106,
+    "recall": 0.9304635761589404,
+    "false_alarms": 334,
+    "missed_fraud": 21
+  },
+  {
+    "threshold": 0.15,
+    "precision": 0.547945205479452,
+    "recall": 0.9271523178807947,
+    "false_alarms": 231,
+    "missed_fraud": 22
+  },
+  {
+    "threshold": 0.2,
+    "precision": 0.6069868995633187,
+    "recall": 0.9205298013245033,
+    "false_alarms": 180,
+    "missed_fraud": 24
+  },
+  {
+    "threshold": 0.25,
+    "precision": 0.6805896805896806,
+    "recall": 0.9172185430463576,
+    "false_alarms": 130,
+    "missed_fraud": 25
+  },
+  {
+    "threshold": 0.3,
+    "precision": 0.736,
+    "recall": 0.9139072847682119,
+    "false_alarms": 99,
+    "missed_fraud": 26
+  },
+  {
+    "threshold": 0.35,
+    "precision": 0.78125,
+    "recall": 0.9105960264900662,
+    "false_alarms": 77,
+    "missed_fraud": 27
+  },
+  {
+    "threshold": 0.4,
+    "precision": 0.8283132530120482,
+    "recall": 0.9105960264900662,
+    "false_alarms": 57,
+    "missed_fraud": 27
+  },
+  {
+    "threshold": 0.45,
+    "precision": 0.8509316770186336,
+    "recall": 0.9072847682119205,
+    "false_alarms": 48,
+    "missed_fraud": 28
+  },
+  {
+    "threshold": 0.5,
+    "precision": 0.8794788273615635,
+    "recall": 0.8940397350993378,
+    "false_alarms": 37,
+    "missed_fraud": 32
+  },
+  {
+    "threshold": 0.55,
+    "precision": 0.9172413793103448,
+    "recall": 0.8807947019867549,
+    "false_alarms": 24,
+    "missed_fraud": 36
+  },
+  {
+    "threshold": 0.6,
+    "precision": 0.9432624113475178,
+    "recall": 0.8807947019867549,
+    "false_alarms": 16,
+    "missed_fraud": 36
+  },
+  {
+    "threshold": 0.65,
+    "precision": 0.9598540145985401,
+    "recall": 0.8708609271523179,
+    "false_alarms": 11,
+    "missed_fraud": 39
+  },
+  {
+    "threshold": 0.7,
+    "precision": 0.9809885931558935,
+    "recall": 0.8543046357615894,
+    "false_alarms": 5,
+    "missed_fraud": 44
+  },
+  {
+    "threshold": 0.75,
+    "precision": 0.9922178988326849,
+    "recall": 0.8443708609271523,
+    "false_alarms": 2,
+    "missed_fraud": 47
+  },
+  {
+    "threshold": 0.8,
+    "precision": 0.9917695473251029,
+    "recall": 0.7980132450331126,
+    "false_alarms": 2,
+    "missed_fraud": 61
+  },
+  {
+    "threshold": 0.85,
+    "precision": 0.9950738916256158,
+    "recall": 0.6688741721854304,
+    "false_alarms": 1,
+    "missed_fraud": 100
+  },
+  {
+    "threshold": 0.9,
+    "precision": 1.0,
+    "recall": 0.41721854304635764,
+    "false_alarms": 0,
+    "missed_fraud": 176
+  },
+  {
+    "threshold": 0.95,
+    "precision": 1.0,
+    "recall": 0.1357615894039735,
+    "false_alarms": 0,
+    "missed_fraud": 261
+  }
+]

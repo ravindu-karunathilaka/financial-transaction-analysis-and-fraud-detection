@@ -17,3 +17,5 @@ Data/raw/*.csv
 
 # Environment variables
 .env
+# Local agent files
+.agents/
